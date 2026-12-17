@@ -11,30 +11,25 @@
 
 import os
 
-
-usuario = {}
-
 os.system("cls")
 while True:
-    print("1 - exibir o nome e exibir na lista")
-    print("2 - sair do programa")
-    opcao = input("opcao desejada: ").strip()
+    nome = input("Informe seu nome: ").strip().title()
+    idade = input("informe sua idade: ")
+    email = input("Informe seu e-mail: ").strip().lower()
+    cpf = input("Informe seu CPF").strip()
+    telefone = input("informe seu numero: ")
     os.system("cls")
-    match opcao:
-        case"1":
-            usuario['nome'] = input("informe o nome: ").strip().title()
-            usuario['idade'] = int(input("informe seua idade: "))
-            usuario['email'] = input("informe seu email: ").strip().title()
-            usuario['cpf'] = input("informe seu cpf: ").strip()
-            usuario['telefone'] = input("informe o telefone: ").strip()
+    
+    print(f"Nome: {nome}.")
+    print(f"idade:{idade}.")
+    print(f"E-mail: {email}.")
+    print(f"CPF: {cpf}.")
+    print(f"telefone: {telefone}.")
 
-            #exibi os dados via loop
-            for chave, valor in usuario.items():
-                print(f"{chave.capitalize()}: {valor}")
-                continue
-        case"2":
-            break
-        case _:
-            print("opcao invalida")
+    continuar = input("Inserir dados de outro usuário? [y] para sim ou Enter para encerrar").strip().lower()
+
+    match continuar:
+        case "y":
             continue
-
+        case _:
+            break
