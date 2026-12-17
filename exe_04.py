@@ -7,32 +7,22 @@ nomes = []
 
 os.system("cls")
 while True:
-    while True:
-     print("1 - inserir o nome")
-     print("2 - exibir lista")
-     print("3 - sair do programa")
+     print("1 - inserir o nome e exibir lista ")
+     print("2 - sair do programa")
      opcao = input("opcao desejado: ").strip()
      os.system("cls")
      match opcao:
         case"1":
-            nome = input("informe o novo nome: ").strip().title()
-
-            #insere novo nome na lista
-            nomes.append(nome)
-
-
-            os.system("cls")
-            print("nome cadastrado com sucesso!")
-            continue
+         novo_nome = input("informe o novo nome: ").strip().title()
+         nomes.sppend(novo_nome)
+         os.system("cls")
+         print("novo nome cadastrado com sucesso.")
+         nomes.sort()
+         for nome in nomes:
+            print(nome)
+         continue
         case"2":
-            for i,nome in enumerate(nomes, start=1):
-                print(f"{i} nome: {nome}")
-        case "4":
-            nomes.sort()
-            for nome in nomes:
-                print(nome)
-        case"5":
-             break
+           break
         case _:
              print("opcao invalida")
              continue
